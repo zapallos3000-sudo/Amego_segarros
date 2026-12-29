@@ -1,0 +1,68 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>LA PEOR WEB DEL MUNDO</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Comic Sans MS", cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    color: red;
+    font-size: 55px;
+    text-shadow: 4px 4px yellow;
+}
+
+.box {
+    background: lime;
+    border: 10px ridge magenta;
+    padding: 30px;
+    transform: rotate(-3deg);
+}
+
+p {
+    color: blue;
+    font-size: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>¡¡BIENVENIDO!!</h1>
+    <p>ESTA ES LA MEJOR WEB DEL MUNDO</p>
+    <marquee>¡¡¡ GRACIAS POR VISITARME !!!</marquee>
+    <h2>★ VISITANTE NÚMERO 000001 ★</h2>
+</div>
+
+<script>
+const fondos = [
+    "repeating-linear-gradient(45deg, red 0px, red 20px, yellow 20px, yellow 40px)",
+    "repeating-radial-gradient(circle, lime 0px, lime 10px, purple 10px, purple 30px)",
+    "linear-gradient(90deg, red, blue, lime, yellow, magenta)",
+    "repeating-linear-gradient(90deg, black 0px, black 5px, white 5px, white 10px)",
+    "radial-gradient(circle, yellow, red, blue, lime)",
+    "repeating-conic-gradient(red 0% 10%, cyan 10% 20%)",
+    "linear-gradient(45deg, hotpink, orange, cyan, lime)",
+    "repeating-linear-gradient(135deg, purple 0px, purple 15px, yellow 15px, yellow 30px)",
+    "radial-gradient(ellipse, lime, red, blue, black)",
+    "repeating-linear-gradient(0deg, magenta 0px, yellow 10px, cyan 20px)"
+];
+
+document.body.style.background =
+    fondos[Math.floor(Math.random() * fondos.length)];
+</script>
+
+</body>
+</html>
