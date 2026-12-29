@@ -1,67 +1,181 @@
-index.html
 
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>LA PEOR WEB DEL MUNDO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>!!! MI WEB SUPER GUAY !!!</title>
 
 <style>
+* {
+    cursor: crosshair;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
     font-family: "Comic Sans MS", cursive;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    overflow-x: hidden;
     text-align: center;
+}
+
+header {
+    background: yellow;
+    border: 8px ridge red;
+    padding: 10px;
 }
 
 h1 {
     color: red;
-    font-size: 55px;
-    text-shadow: 4px 4px yellow;
+    font-size: clamp(35px, 7vw, 75px);
+    text-shadow: 5px 5px lime, -5px -5px blue;
+    animation: girar 3s infinite alternate;
 }
 
-.box {
+@keyframes girar {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+.parpadea {
+    animation: parpadeo .4s infinite;
+}
+
+@keyframes parpadeo {
+    50% { opacity: 0; }
+}
+
+.contenedor {
+    margin: 35px auto;
+    width: 80%;
+    max-width: 700px;
     background: lime;
-    border: 10px ridge magenta;
-    padding: 30px;
-    transform: rotate(-3deg);
+    border: 12px ridge magenta;
+    padding: 20px;
+    box-shadow: 15px 15px 0 blue;
 }
 
-p {
-    color: blue;
-    font-size: 25px;
+button {
+    background: red;
+    color: yellow;
+    font-family: "Comic Sans MS";
+    font-size: 23px;
+    border: 7px outset yellow;
+    padding: 12px;
+    cursor: pointer;
 }
+
+button:hover {
+    transform: rotate(10deg) scale(1.2);
+    background: cyan;
+}
+
+.emoji {
+    font-size: 50px;
+    display: inline-block;
+    animation: saltar .5s infinite alternate;
+}
+
+@keyframes saltar {
+    to { transform: translateY(-20px) rotate(20deg); }
+}
+
+footer {
+    background: black;
+    color: lime;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.marco {
+    border: 5px dashed red;
+    background: cyan;
+    padding: 10px;
+    margin: 15px;
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="box">
-    <h1>¡¡BIENVENIDO!!</h1>
-    <p>ESTA ES LA MEJOR WEB DEL MUNDO</p>
-    <marquee>¡¡¡ GRACIAS POR VISITARME !!!</marquee>
-    <h2>★ VISITANTE NÚMERO 000001 ★</h2>
+<header>
+    <h1>¡¡¡ BIENVENIDO A MI WEB !!!</h1>
+    <marquee scrollamount="15">
+        ★★★★★ LA MEJOR WEB DE INTERNET ★★★★★
+        ¡¡¡ NO TE VAYAS !!!
+    </marquee>
+</header>
+
+<div class="contenedor">
+    <h2 class="parpadea">¡¡¡ HOLA USUARIO !!!</h2>
+
+    <p>Has entrado en una web de calidad SUPERIOR.</p>
+
+    <div class="emoji">👽</div>
+    <div class="emoji">💀</div>
+    <div class="emoji">🦄</div>
+    <div class="emoji">🔥</div>
+
+    <hr>
+
+    <h2>¡¡¡ ZONA EXCLUSIVA !!!</h2>
+
+    <div class="marco">
+        <h3>NO HAY NADA AQUÍ</h3>
+        <p>Pero queda muy bonito.</p>
+    </div>
+
+    <button onclick="alert('¡¡¡ HAS GANADO ABSOLUTAMENTE NADA !!!')">
+        ¡¡¡ PINCHA AQUÍ !!!
+    </button>
+
+    <p class="parpadea">⚠️ ADVERTENCIA: WEB DEMASIADO POTENTE ⚠️</p>
+
+    <hr>
+
+    <h2>VISITANTES</h2>
+    <h1 id="visitas">000001</h1>
+
+    <button onclick="cambiarFondo()">CAMBIAR FONDO HORRIBLE</button>
 </div>
 
-<script>
-const fondos = [
-    "repeating-linear-gradient(45deg, red 0px, red 20px, yellow 20px, yellow 40px)",
-    "repeating-radial-gradient(circle, lime 0px, lime 10px, purple 10px, purple 30px)",
-    "linear-gradient(90deg, red, blue, lime, yellow, magenta)",
-    "repeating-linear-gradient(90deg, black 0px, black 5px, white 5px, white 10px)",
-    "radial-gradient(circle, yellow, red, blue, lime)",
-    "repeating-conic-gradient(red 0% 10%, cyan 10% 20%)",
-    "linear-gradient(45deg, hotpink, orange, cyan, lime)",
-    "repeating-linear-gradient(135deg, purple 0px, purple 15px, yellow 15px, yellow 30px)",
-    "radial-gradient(ellipse, lime, red, blue, black)",
-    "repeating-linear-gradient(0deg, magenta 0px, yellow 10px, cyan 20px)"
-];
+<footer>
+    © 2003 - WEB OFICIAL DE NADIE
+    <br>
+    MEJOR VISUALIZADO EN INTERNET EXPLORER 6
+</footer>
 
-document.body.style.background =
-    fondos[Math.floor(Math.random() * fondos.length)];
+<script>
+function cambiarFondo() {
+    const colores = [
+        ["red", "yellow", "blue", "lime"],
+        ["magenta", "cyan", "orange", "purple"],
+        ["lime", "black", "hotpink", "yellow"],
+        ["blue", "red", "white", "green"],
+        ["orange", "purple", "cyan", "lime"]
+    ];
+
+    const c = colores[Math.floor(Math.random() * colores.length)];
+
+    const fondos = [
+        `repeating-linear-gradient(45deg, ${c[0]} 0 20px, ${c[1]} 20px 40px)`,
+        `repeating-radial-gradient(circle, ${c[0]} 0 10px, ${c[1]} 10px 25px)`,
+        `conic-gradient(${c.join(",")})`,
+        `linear-gradient(90deg, ${c.join(",")})`,
+        `repeating-linear-gradient(90deg, ${c[2]} 0 5px, ${c[3]} 5px 10px)`
+    ];
+
+    document.body.style.background =
+        fondos[Math.floor(Math.random() * fondos.length)];
+}
+
+cambiarFondo();
+
+const visitas = Number(localStorage.getItem("visitas") || 0) + 1;
+localStorage.setItem("visitas", visitas);
+document.getElementById("visitas").textContent =
+    String(visitas).padStart(6, "0");
 </script>
 
 </body>
